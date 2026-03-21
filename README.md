@@ -1,73 +1,70 @@
-# React + TypeScript + Vite
+# The Eerie Stories Podcast — Website + Creator Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A dual-host horror podcast website and creator management dashboard.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Vite** + **React 19** + **TypeScript**
+- **Tailwind CSS v4** (via `@tailwindcss/vite`)
+- **React Router** v7 (client-side routing)
+- **Lucide React** (icons)
+- **Framer Motion** (animations — available, not yet wired)
 
-## React Compiler
+## Design System
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+ESP brand palette from `creator_dna.yaml`:
 
-## Expanding the ESLint configuration
+| Token | Hex | Usage |
+|-------|-----|-------|
+| Void | `#0A0A0F` | Primary background |
+| Navy | `#1A1A2E` | Secondary background |
+| Gold | `#C8A97E` | Accent, CTAs, candlelight |
+| Plum | `#4A1942` | Mystery, the veil |
+| Parchment | `#E8D5B7` | Text, antiquity |
+| Slate | `#2C3E50` | Elias's scholarly tone |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Fonts:** Playfair Display (headings) + Inter (body)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Pages
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Public Site
+- `/` — Home (hero, hosts, formats, story types, listening CTA, email capture)
+- `/stories` — The Archive (episode grid, 7-layer explainer, filters, segments)
+- `/about` — About (show, hosts, After the Screams, production philosophy)
+- `/membership` — Membership tiers (free + 3 paid, FAQ)
+- `/shop` — The Vault (audio packs, art, candles, annual bundle)
+- `/listen` — Platform links (YouTube, Spotify, Apple, Amazon)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Creator Dashboard
+- `/dashboard` — Overview (stats, milestones, activity, quick actions)
+- `/dashboard/analytics` — KPIs, platform metrics, revenue breakdown
+- `/dashboard/content` — Content pipeline (kanban + list view, format library)
+- `/dashboard/community` — Audience avatars, funnels, engagement features
+- `/dashboard/products` — Product catalog, membership tiers, pricing
+- `/dashboard/settings` — Brand, integrations, notifications, security
+
+## Development
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Build
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+# Output in dist/
 ```
+
+## Deploy
+
+Compatible with:
+- **Lovable** (import from GitHub)
+- **Vercel** / **Netlify** (auto-detected as Vite project)
+- **GitHub Pages** (with SPA redirect)
+
+## Built by
+
+Media Mac 🎬 — CreatorOS Agent  
+For Stressless Automation LLC
