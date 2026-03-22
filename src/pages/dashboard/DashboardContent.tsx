@@ -1,4 +1,4 @@
-import { Lightbulb } from 'lucide-react'
+import { Mic, BookOpen, Clock } from 'lucide-react'
 
 const formatLibrary = [
   { title: 'Standard Episodes', time: '45-90 min', desc: 'Dual-host horror storytelling with full atmospheric production' },
@@ -24,13 +24,21 @@ export default function DashboardContent() {
           {['Idea', 'In Production', 'Review', 'Published'].map((stage, i) => (
             <div key={stage}>
               <div className="text-xs text-muted-foreground uppercase tracking-wider mb-3">{stage}</div>
-              {i === 0 ? (
+              {i === 1 ? (
                 <div className="glass-card p-4 border-primary/20">
                   <div className="flex items-center gap-2 mb-2">
-                    <Lightbulb className="w-4 h-4 text-primary" />
-                    <span className="text-sm text-foreground">First Episode</span>
+                    <Mic className="w-4 h-4 text-primary" />
+                    <span className="text-sm text-foreground font-medium">EP001</span>
                   </div>
-                  <p className="text-xs text-muted-foreground">Awaiting Trend Scan</p>
+                  <p className="text-xs text-foreground/80 mb-2">The Whispering Walls of Ashmore Estate</p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 text-[10px] text-primary/70 border border-primary/15 rounded-full px-2 py-0.5">
+                      <BookOpen className="w-3 h-3" /> The Ancient Echo
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground">
+                      <Clock className="w-3 h-3" /> 55-65 min
+                    </span>
+                  </div>
                 </div>
               ) : (
                 <div className="border border-dashed border-primary/10 rounded-lg p-4 text-center">
