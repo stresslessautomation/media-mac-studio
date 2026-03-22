@@ -61,6 +61,7 @@ export default function Membership() {
       <section className="py-20 px-4 fog-gradient noise-bg relative">
         <div className="relative z-10">
           <SectionHeading title="Membership" subtitle="Support the show. Unlock the darkness." />
+          <p className="text-center text-primary/60 text-sm mt-2">Membership tiers launching after first episodes publish</p>
         </div>
       </section>
 
@@ -74,7 +75,7 @@ export default function Membership() {
           </p>
           <a href="https://www.youtube.com/@TheEerieStoriesPodcast" target="_blank" rel="noopener noreferrer"
             className="inline-block px-6 py-3 rounded-lg border border-primary text-primary font-semibold text-sm hover:bg-primary/10 transition-all">
-            Start Listening Free
+            Subscribe Free on YouTube
           </a>
         </div>
       </section>
@@ -107,8 +108,8 @@ export default function Membership() {
                 ))}
               </ul>
 
-              <button className="w-full py-3 rounded-lg bg-gradient-to-r from-primary to-esp-gold-dim text-primary-foreground font-semibold text-sm hover:shadow-lg hover:shadow-primary/20 transition-all">
-                {tier.cta}
+              <button disabled className="w-full py-3 rounded-lg bg-gradient-to-r from-primary/50 to-esp-gold-dim/50 text-primary-foreground font-semibold text-sm cursor-not-allowed opacity-70">
+                Coming Soon
               </button>
             </div>
           ))}

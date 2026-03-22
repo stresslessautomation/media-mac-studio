@@ -1,12 +1,10 @@
-import { Plus, Edit, Trash2, Eye } from 'lucide-react'
+import { Lightbulb } from 'lucide-react'
 
-const episodes = [
-  { id: 1, title: 'The Bellhurst Recordings', type: 'Standard', status: 'Published', date: 'Mar 15, 2026' },
-  { id: 2, title: 'Three Knocks at Midnight', type: 'Standard', status: 'Published', date: 'Mar 10, 2026' },
-  { id: 3, title: 'Midnight Sessions Vol. 4', type: 'Sleep', status: 'Published', date: 'Mar 8, 2026' },
-  { id: 4, title: 'The Mirror That Remembered', type: 'Standard', status: 'Scheduled', date: 'Mar 22, 2026' },
-  { id: 5, title: 'After the Screams: The Weaver', type: 'ASMR', status: 'Draft', date: '—' },
-  { id: 6, title: "The Lighthouse Keeper's Journal", type: 'Standard', status: 'Draft', date: '—' },
+const formatLibrary = [
+  { title: 'Standard Episodes', time: '45-90 min', desc: 'Dual-host horror storytelling with full atmospheric production' },
+  { title: 'Longform Sleep Episodes', time: '2.5-3.5 hrs', desc: 'Sleep descent using the 10-engine system' },
+  { title: 'After the Screams', time: '20-45 min', desc: 'Narrative ASMR spinoff led by Seraphina' },
+  { title: 'YouTube Shorts / TikTok', time: '30-90 sec', desc: 'Clips: chilling moments, host chemistry, story hooks' },
 ]
 
 export default function DashboardContent() {
@@ -17,48 +15,47 @@ export default function DashboardContent() {
           <h1 className="text-3xl font-serif text-foreground mb-2">Content</h1>
           <p className="text-muted-foreground">Manage episodes, stories, and media.</p>
         </div>
-        <button className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-primary to-esp-gold-dim text-primary-foreground font-semibold text-sm hover:shadow-lg hover:shadow-primary/20 transition-all">
-          <Plus size={16} /> New Episode
-        </button>
       </div>
 
-      <div className="glass-card overflow-hidden">
-        <table className="w-full">
-          <thead>
-            <tr className="border-b border-primary/10">
-              <th className="text-left text-xs text-muted-foreground font-medium px-6 py-4">Title</th>
-              <th className="text-left text-xs text-muted-foreground font-medium px-6 py-4">Type</th>
-              <th className="text-left text-xs text-muted-foreground font-medium px-6 py-4">Status</th>
-              <th className="text-left text-xs text-muted-foreground font-medium px-6 py-4">Date</th>
-              <th className="text-right text-xs text-muted-foreground font-medium px-6 py-4">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {episodes.map(ep => (
-              <tr key={ep.id} className="border-b border-primary/5 last:border-0 hover:bg-muted/20 transition-colors">
-                <td className="px-6 py-4 text-sm text-foreground">{ep.title}</td>
-                <td className="px-6 py-4">
-                  <span className="text-xs px-2 py-1 rounded-full border border-primary/20 text-primary/80">{ep.type}</span>
-                </td>
-                <td className="px-6 py-4">
-                  <span className={`text-xs px-2 py-1 rounded-full ${
-                    ep.status === 'Published' ? 'bg-green-500/10 text-green-400' :
-                    ep.status === 'Scheduled' ? 'bg-primary/10 text-primary' :
-                    'bg-muted text-muted-foreground'
-                  }`}>{ep.status}</span>
-                </td>
-                <td className="px-6 py-4 text-sm text-muted-foreground">{ep.date}</td>
-                <td className="px-6 py-4">
-                  <div className="flex items-center justify-end gap-2">
-                    <button className="p-1.5 rounded hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors"><Eye size={14} /></button>
-                    <button className="p-1.5 rounded hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors"><Edit size={14} /></button>
-                    <button className="p-1.5 rounded hover:bg-muted/50 text-muted-foreground hover:text-destructive transition-colors"><Trash2 size={14} /></button>
+      {/* Pipeline */}
+      <div className="glass-card p-6 mb-10">
+        <h3 className="font-serif text-foreground text-lg mb-6">Content Pipeline</h3>
+        <div className="grid sm:grid-cols-4 gap-4">
+          {['Idea', 'In Production', 'Review', 'Published'].map((stage, i) => (
+            <div key={stage}>
+              <div className="text-xs text-muted-foreground uppercase tracking-wider mb-3">{stage}</div>
+              {i === 0 ? (
+                <div className="glass-card p-4 border-primary/20">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Lightbulb className="w-4 h-4 text-primary" />
+                    <span className="text-sm text-foreground">First Episode</span>
                   </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                  <p className="text-xs text-muted-foreground">Awaiting Trend Scan</p>
+                </div>
+              ) : (
+                <div className="border border-dashed border-primary/10 rounded-lg p-4 text-center">
+                  <p className="text-xs text-muted-foreground/50">Empty</p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Format Library */}
+      <div className="glass-card p-6">
+        <h3 className="font-serif text-foreground text-lg mb-6">Format Library</h3>
+        <div className="space-y-4">
+          {formatLibrary.map(f => (
+            <div key={f.title} className="flex items-center justify-between py-3 border-b border-primary/5 last:border-0">
+              <div>
+                <h4 className="text-sm text-foreground">{f.title}</h4>
+                <p className="text-xs text-muted-foreground">{f.desc}</p>
+              </div>
+              <span className="text-xs text-primary/60 border border-primary/20 rounded-full px-2 py-0.5 whitespace-nowrap">{f.time}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )
