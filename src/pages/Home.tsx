@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Play, Headphones, Moon, BookOpen, Users, Sparkles, Ghost, Skull } from 'lucide-react'
+import { Play, Headphones, Moon, BookOpen, Users, Ghost } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import EmailCapture from '../components/EmailCapture'
 
@@ -23,6 +23,9 @@ export default function Home() {
       <section className="relative min-h-[90vh] flex items-center justify-center fog-gradient noise-bg">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
+          <span className="inline-block text-xs uppercase tracking-[0.3em] text-primary/60 border border-primary/20 rounded-full px-4 py-1.5 mb-6 animate-fade-in">
+            Pre-Launch — First Episode Coming Soon
+          </span>
           <p className="text-primary/80 text-sm uppercase tracking-[0.3em] mb-4 animate-fade-in">
             A Dual-Host Horror Podcast
           </p>
@@ -35,11 +38,12 @@ export default function Home() {
             Seraphina provides the soul — together they create a late-night ritual, not just content.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in animate-delay-3">
-            <Link to="/listen" className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-gradient-to-r from-primary to-esp-gold-dim text-primary-foreground font-semibold hover:shadow-lg hover:shadow-primary/20 transition-all hover:-translate-y-0.5">
-              <Play size={20} /> Start Listening
-            </Link>
-            <Link to="/stories" className="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10 transition-all hover:-translate-y-0.5">
-              <BookOpen size={20} /> Browse Stories
+            <a href="https://www.youtube.com/@TheEerieStoriesPodcast" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-gradient-to-r from-primary to-esp-gold-dim text-primary-foreground font-semibold hover:shadow-lg hover:shadow-primary/20 transition-all hover:-translate-y-0.5">
+              <Play size={20} /> Subscribe on YouTube
+            </a>
+            <Link to="/about" className="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10 transition-all hover:-translate-y-0.5">
+              <BookOpen size={20} /> Meet the Hosts
             </Link>
           </div>
         </div>
@@ -139,15 +143,15 @@ export default function Home() {
       <section className="py-24 px-4 bg-card/30">
         <div className="max-w-2xl mx-auto text-center">
           <Headphones className="w-12 h-12 text-primary mx-auto mb-6" />
-          <h2 className="text-3xl font-serif text-foreground mb-4">Begin Your Late-Night Ritual</h2>
+          <h2 className="text-3xl font-serif text-foreground mb-4">Be There From the Beginning</h2>
           <p className="text-muted-foreground mb-8">
-            Available on YouTube, Spotify, Apple Podcasts, and everywhere you listen. 
-            Start with any episode — the darkness will find you.
+            Subscribe on YouTube now and be the first to know when our debut episode drops.
+            The darkness is coming — make sure it finds you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://www.youtube.com/@TheEerieStoriesPodcast" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-gradient-to-r from-primary to-esp-gold-dim text-primary-foreground font-semibold hover:shadow-lg hover:shadow-primary/20 transition-all">
-              Watch on YouTube
+              Subscribe on YouTube
             </a>
             <Link to="/listen" className="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10 transition-all">
               All Platforms

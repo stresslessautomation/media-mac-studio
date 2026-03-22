@@ -8,28 +8,32 @@ const platforms = [
     icon: <Youtube className="w-8 h-8" />,
     desc: 'Full visual atmosphere, chapters, community. The definitive ESP experience.',
     url: 'https://www.youtube.com/@TheEerieStoriesPodcast',
-    badge: 'Primary',
+    badge: 'Live',
+    live: true,
   },
   {
     name: 'Spotify',
     icon: <Headphones className="w-8 h-8" />,
     desc: 'Stream anywhere. Video podcasts supported. Perfect for late-night listening.',
-    url: '#',
-    badge: 'Primary',
+    url: null,
+    badge: 'Coming Soon',
+    live: false,
   },
   {
     name: 'Apple Podcasts',
     icon: <Podcast className="w-8 h-8" />,
     desc: 'Subscribe and auto-download. Optimized descriptions and timestamps.',
-    url: '#',
-    badge: 'Primary',
+    url: null,
+    badge: 'Coming Soon',
+    live: false,
   },
   {
     name: 'Amazon Music',
     icon: <Music className="w-8 h-8" />,
     desc: 'Available on Alexa devices. "Alexa, play The Eerie Stories Podcast."',
-    url: '#',
-    badge: null,
+    url: null,
+    badge: 'Coming Soon',
+    live: false,
   },
 ]
 
@@ -45,23 +49,33 @@ export default function Listen() {
       {/* Platforms */}
       <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto grid sm:grid-cols-2 gap-6">
-          {platforms.map(platform => (
-            <a key={platform.name} href={platform.url} target="_blank" rel="noopener noreferrer"
-              className="glass-card p-8 flex items-start gap-4 hover:border-primary/30 transition-all duration-300 group">
-              <div className="text-primary group-hover:text-foreground transition-colors shrink-0">
-                {platform.icon}
-              </div>
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-serif text-foreground text-lg">{platform.name}</h3>
-                  {platform.badge && (
-                    <span className="text-xs bg-primary/20 text-primary px-2 py-0.5 rounded-full">{platform.badge}</span>
-                  )}
+          {platforms.map(platform => {
+            const Tag = platform.live ? 'a' : 'div'
+            const linkProps = platform.live ? { href: platform.url!, target: '_blank', rel: 'noopener noreferrer' } : {}
+            return (
+              <Tag key={platform.name} {...linkProps}
+                className={`glass-card p-8 flex items-start gap-4 transition-all duration-300 group ${
+                  platform.live ? 'hover:border-primary/30 cursor-pointer' : 'opacity-70'
+                }`}>
+                <div className="text-primary group-hover:text-foreground transition-colors shrink-0">
+                  {platform.icon}
                 </div>
-                <p className="text-sm text-muted-foreground">{platform.desc}</p>
-              </div>
-            </a>
-          ))}
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <h3 className="font-serif text-foreground text-lg">{platform.name}</h3>
+                    <span className={`text-xs px-2 py-0.5 rounded-full ${
+                      platform.live 
+                        ? 'bg-green-500/20 text-green-400' 
+                        : 'bg-muted text-muted-foreground'
+                    }`}>
+                      {platform.badge}
+                    </span>
+                  </div>
+                  <p className="text-sm text-muted-foreground">{platform.desc}</p>
+                </div>
+              </Tag>
+            )
+          })}
         </div>
       </section>
 

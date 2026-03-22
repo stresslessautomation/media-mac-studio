@@ -17,7 +17,7 @@ export default function EmailCapture() {
           <Mail className="text-primary" size={24} />
         </div>
         <h3 className="text-xl font-serif text-foreground mb-2">Welcome to the Archive</h3>
-        <p className="text-sm text-muted-foreground">The darkness has noted your presence. Check your inbox.</p>
+        <p className="text-sm text-muted-foreground">The darkness has noted your presence. You'll be among the first to know when we launch.</p>
       </div>
     )
   }
@@ -25,9 +25,10 @@ export default function EmailCapture() {
   return (
     <div className="glass-card p-8 max-w-lg mx-auto text-center">
       <h3 className="text-2xl font-serif text-foreground mb-3">Join the Night Watch</h3>
-      <p className="text-sm text-muted-foreground mb-6">
+      <p className="text-sm text-muted-foreground mb-2">
         New stories, exclusive content, and whispers from the void — delivered to your inbox.
       </p>
+      <p className="text-xs text-primary/50 mb-6">Newsletter launching soon — sign up to be first in line</p>
       <form onSubmit={handleSubmit} className="flex gap-3">
         <input
           type="email"

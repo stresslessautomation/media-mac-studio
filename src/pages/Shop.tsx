@@ -8,7 +8,7 @@ const audioProducts = [
     price: '$12.99',
     icon: <Headphones className="w-8 h-8" />,
     desc: "Curated 2-hour sleep descent experiences featuring ESP's ambient sound design, Seraphina's voice, and original atmospheric compositions.",
-    badge: 'Best Seller',
+    badge: 'Planned',
   },
   {
     name: 'The Veil Collection',
@@ -16,7 +16,7 @@ const audioProducts = [
     price: '$14.99',
     icon: <Moon className="w-8 h-8" />,
     desc: 'Quarterly ambient horror audio albums tied to seasonal themes. Dark ambient soundscapes with narrative fragments.',
-    badge: 'Limited Edition',
+    badge: 'Planned',
   },
   {
     name: "Seraphina's Whispers",
@@ -24,7 +24,7 @@ const audioProducts = [
     price: '$12.99',
     icon: <Music className="w-8 h-8" />,
     desc: 'Curated collections of After the Screams episodes packaged as premium audio experiences.',
-    badge: null,
+    badge: 'Planned',
   },
   {
     name: "The Scholar's Study",
@@ -32,7 +32,7 @@ const audioProducts = [
     price: '$9.99',
     icon: <BookOpen className="w-8 h-8" />,
     desc: 'Elias-narrated ambient focus packs with atmospheric study sounds. Dark academic ambiance for concentration.',
-    badge: 'New',
+    badge: 'Planned',
   },
 ]
 
@@ -66,6 +66,7 @@ export default function Shop() {
       <section className="py-20 px-4 fog-gradient noise-bg relative">
         <div className="relative z-10">
           <SectionHeading title="The ESP Shop" subtitle="Premium audio experiences, digital art, and ritual essentials" />
+          <p className="text-center text-primary/60 text-sm mt-2">All products below are planned for post-launch release</p>
         </div>
       </section>
 
@@ -81,8 +82,8 @@ export default function Shop() {
             <span className="text-3xl font-bold text-foreground">$79.99</span>
             <span className="text-sm text-muted-foreground line-through">$134.96</span>
           </div>
-          <button className="px-8 py-3 rounded-lg bg-gradient-to-r from-primary to-esp-gold-dim text-primary-foreground font-semibold hover:shadow-lg hover:shadow-primary/20 transition-all">
-            Get the Bundle
+          <button disabled className="px-8 py-3 rounded-lg bg-gradient-to-r from-primary/50 to-esp-gold-dim/50 text-primary-foreground font-semibold cursor-not-allowed opacity-70">
+            Coming Soon
           </button>
         </div>
       </section>
@@ -93,19 +94,17 @@ export default function Shop() {
         <div className="max-w-6xl mx-auto grid sm:grid-cols-2 gap-6">
           {audioProducts.map(product => (
             <div key={product.name} className="glass-card p-8 group hover:border-primary/30 transition-all duration-300 relative">
-              {product.badge && (
-                <span className="absolute top-4 right-4 text-xs bg-primary/20 text-primary px-3 py-1 rounded-full">
-                  {product.badge}
-                </span>
-              )}
+              <span className="absolute top-4 right-4 text-xs bg-muted text-muted-foreground px-3 py-1 rounded-full">
+                {product.badge}
+              </span>
               <div className="text-primary mb-4">{product.icon}</div>
               <h3 className="font-serif text-lg text-foreground">{product.name}</h3>
               <p className="text-xs text-primary mb-3">{product.subtitle}</p>
               <p className="text-sm text-muted-foreground mb-6">{product.desc}</p>
               <div className="flex items-center justify-between">
                 <span className="text-lg font-bold text-foreground">{product.price}</span>
-                <button className="px-5 py-2 rounded-lg border border-primary text-primary text-sm font-medium hover:bg-primary/10 transition-all">
-                  Add to Cart
+                <button disabled className="px-5 py-2 rounded-lg border border-primary/30 text-primary/50 text-sm font-medium cursor-not-allowed">
+                  Coming Soon
                 </button>
               </div>
             </div>
@@ -123,7 +122,8 @@ export default function Shop() {
               <h3 className="font-serif text-foreground mb-1">{product.name}</h3>
               <p className="text-xs text-primary mb-3">{product.type}</p>
               <p className="text-sm text-muted-foreground mb-4">{product.desc}</p>
-              <span className="text-lg font-bold text-foreground">{product.price}</span>
+              <span className="text-lg font-bold text-foreground block mb-2">{product.price}</span>
+              <span className="text-xs text-muted-foreground">Coming Soon</span>
             </div>
           ))}
         </div>
