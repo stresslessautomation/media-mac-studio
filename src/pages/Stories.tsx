@@ -1,4 +1,4 @@
-import { Moon, BookOpen, Ghost, Users, Eye, Brain, Skull, Flame, Mail } from 'lucide-react'
+import { Moon, BookOpen, Ghost, Users, Eye, Brain, Skull, Flame, Mail, Clock, Mic, Package, MessageCircle, BookMarked } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SectionHeading from '../components/SectionHeading'
 
@@ -13,9 +13,16 @@ const storyTypes = [
   { icon: <Flame className="w-8 h-8" />, name: 'The Inherited Darkness', desc: 'Generational curses. Family secrets. Horror that runs in the blood.' },
 ]
 
+const recurringSegments = [
+  { icon: <Package className="w-6 h-6" />, name: 'The Shadow Box', desc: 'A curated mystery object tied to the episode\'s theme. What\'s inside changes the story.' },
+  { icon: <MessageCircle className="w-6 h-6" />, name: 'The Paranormal Advice Column', desc: 'Listener-submitted strange experiences. Elias investigates, Seraphina interprets.' },
+  { icon: <BookMarked className="w-6 h-6" />, name: 'The Uncanny Unboxing', desc: 'Artifacts, documents, and objects with disturbing provenance. History you can hold.' },
+]
+
 export default function Stories() {
   return (
     <div>
+      {/* Header */}
       <section className="py-20 px-4 fog-gradient noise-bg relative">
         <div className="relative z-10">
           <SectionHeading 
@@ -25,8 +32,55 @@ export default function Stories() {
         </div>
       </section>
 
-      {/* Story Types Grid */}
+      {/* In Production Banner */}
+      <section className="py-6 px-4 bg-primary/5 border-b border-primary/10">
+        <div className="max-w-4xl mx-auto flex items-center justify-center gap-3">
+          <Mic className="w-5 h-5 text-primary candle-flicker" />
+          <p className="text-sm text-foreground">
+            First episode in production — <a href="https://www.youtube.com/@TheEerieStoriesPodcast" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">subscribe to be notified</a>
+          </p>
+        </div>
+      </section>
+
+      {/* Featured Episode */}
       <section className="py-20 px-4">
+        <div className="max-w-4xl mx-auto">
+          <div className="glass-card p-8 md:p-10 border-primary/20 relative overflow-hidden">
+            <div className="absolute top-0 right-0 bg-primary/10 px-4 py-1.5 rounded-bl-lg">
+              <span className="text-xs font-semibold text-primary uppercase tracking-wider">In Production</span>
+            </div>
+            <div className="flex items-center gap-2 mb-4">
+              <span className="text-xs text-primary/60 uppercase tracking-wider">EP001</span>
+              <span className="text-primary/30">•</span>
+              <span className="text-xs text-primary/60">Featured Story</span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-serif text-foreground mb-4 text-glow">
+              The Whispering Walls of Ashmore Estate
+            </h2>
+            <div className="flex flex-wrap items-center gap-4 mb-6">
+              <span className="inline-flex items-center gap-1.5 text-xs text-primary border border-primary/20 rounded-full px-3 py-1">
+                <BookOpen className="w-3.5 h-3.5" /> The Ancient Echo
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                <Clock className="w-3.5 h-3.5" /> ~60 minutes
+              </span>
+            </div>
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              A 180-year-old Virginia estate where the wallpaper shifts into anatomical diagrams, a baby monitor 
+              captures a surgeon's voice from 1868, and three families have fled after exactly the same number of 
+              months. The walls don't haunt — they recruit witnesses.
+            </p>
+            <a href="https://www.youtube.com/@TheEerieStoriesPodcast" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-primary to-esp-gold-dim text-primary-foreground font-semibold hover:shadow-lg hover:shadow-primary/20 transition-all text-sm">
+              Subscribe for Release Notification
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Story Types Grid */}
+      <section className="py-20 px-4 bg-card/30">
+        <SectionHeading title="Eight Types of Terror" subtitle="Every story is built on a distinct horror architecture" />
         <div className="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {storyTypes.map((type) => (
             <div key={type.name} className="glass-card p-6 group hover:border-primary/30 transition-all duration-300">
@@ -40,31 +94,24 @@ export default function Stories() {
         </div>
       </section>
 
-      {/* Archive Being Prepared */}
-      <section className="py-20 px-4 bg-card/30">
-        <div className="max-w-2xl mx-auto text-center">
-          <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
-            <Mail className="w-8 h-8 text-primary candle-flicker" />
-          </div>
-          <h2 className="text-3xl font-serif text-foreground mb-4">The Archive Is Being Prepared...</h2>
-          <p className="text-muted-foreground mb-8 leading-relaxed">
-            Our first episode is currently in production. Subscribe on YouTube to be notified 
-            the moment the darkness arrives. Every story will be catalogued here as it's released.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="https://www.youtube.com/@TheEerieStoriesPodcast" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-gradient-to-r from-primary to-esp-gold-dim text-primary-foreground font-semibold hover:shadow-lg hover:shadow-primary/20 transition-all">
-              Subscribe on YouTube
-            </a>
-            <Link to="/listen" className="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10 transition-all">
-              See All Platforms
-            </Link>
-          </div>
+      {/* Recurring Segments */}
+      <section className="py-20 px-4">
+        <SectionHeading title="Recurring Segments" subtitle="Signature elements that appear across episodes" />
+        <div className="max-w-4xl mx-auto grid md:grid-cols-3 gap-6">
+          {recurringSegments.map((seg) => (
+            <div key={seg.name} className="glass-card p-6 text-center group hover:border-primary/30 transition-all duration-300">
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 text-primary group-hover:bg-primary/20 transition-colors">
+                {seg.icon}
+              </div>
+              <h3 className="font-serif text-foreground text-base mb-2">{seg.name}</h3>
+              <p className="text-xs text-muted-foreground">{seg.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Seven Layer */}
-      <section className="py-20 px-4">
+      {/* Seven Layer Architecture */}
+      <section className="py-20 px-4 bg-card/30">
         <SectionHeading title="The Seven-Layer Architecture" subtitle="Every ESP story is built on this foundation" />
         <div className="max-w-3xl mx-auto space-y-4">
           {[
@@ -86,6 +133,29 @@ export default function Stories() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Subscribe CTA */}
+      <section className="py-20 px-4">
+        <div className="max-w-2xl mx-auto text-center">
+          <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+            <Mail className="w-8 h-8 text-primary candle-flicker" />
+          </div>
+          <h2 className="text-3xl font-serif text-foreground mb-4">More Stories Are Coming...</h2>
+          <p className="text-muted-foreground mb-8 leading-relaxed">
+            The archive grows with every episode. Subscribe on YouTube to be notified 
+            the moment each new story drops. Every tale will be catalogued here as it's released.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="https://www.youtube.com/@TheEerieStoriesPodcast" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-gradient-to-r from-primary to-esp-gold-dim text-primary-foreground font-semibold hover:shadow-lg hover:shadow-primary/20 transition-all">
+              Subscribe on YouTube
+            </a>
+            <Link to="/listen" className="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10 transition-all">
+              See All Platforms
+            </Link>
+          </div>
         </div>
       </section>
     </div>

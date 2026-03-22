@@ -129,6 +129,29 @@ export default function Home() {
         </div>
       </section>
 
+      {/* First Episode Banner */}
+      <section className="py-20 px-4">
+        <div className="max-w-4xl mx-auto">
+          <div className="glass-card p-8 md:p-10 border-primary/20 relative overflow-hidden">
+            <div className="absolute top-0 right-0 bg-primary/10 px-4 py-1.5 rounded-bl-lg">
+              <span className="text-xs font-semibold text-primary uppercase tracking-wider">In Production</span>
+            </div>
+            <span className="text-xs text-primary/60 uppercase tracking-wider">EP001 — Our First Story</span>
+            <h2 className="text-2xl md:text-3xl font-serif text-foreground mt-3 mb-4 text-glow">
+              The Whispering Walls of Ashmore Estate
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-6">
+              A 180-year-old house where the walls remember what happened inside them. Wallpaper shifts into 
+              anatomical diagrams, a baby monitor captures a surgeon's voice from 1868, and three families have 
+              fled after exactly the same number of months.
+            </p>
+            <Link to="/stories" className="text-primary hover:text-foreground transition-colors text-sm font-medium">
+              Read more about this story →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Quote */}
       <section className="py-20 px-4">
         <div className="max-w-3xl mx-auto text-center">

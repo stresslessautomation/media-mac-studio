@@ -8,15 +8,22 @@ const stats = [
 ]
 
 const milestones = [
+  { name: 'First Trend Scan', done: true },
+  { name: 'First Research Pack', done: true },
+  { name: 'First Production Bible', done: false },
+  { name: 'First Episode Published', done: false },
   { name: 'YouTube Partner (4K watch hrs / 1K subs)', done: false },
   { name: 'First 100 email subscribers', done: false },
   { name: 'First membership sale', done: false },
-  { name: 'First product sale', done: false },
   { name: 'Spotify distribution live', done: false },
   { name: 'Apple Podcasts live', done: false },
 ]
 
 const activityFeed = [
+  { event: 'EP001 production bible created', date: 'Mar 21, 2026' },
+  { event: 'EP001 script written — The Whispering Walls of Ashmore Estate', date: 'Mar 21, 2026' },
+  { event: 'EP001 research pack completed', date: 'Mar 21, 2026' },
+  { event: 'Trend scan completed — Civil War hauntings trending', date: 'Mar 21, 2026' },
   { event: 'Character vault seeded', date: 'Mar 20, 2026' },
   { event: 'Monetization blueprint completed', date: 'Mar 20, 2026' },
   { event: 'Gate 1 passed', date: 'Mar 20, 2026' },
@@ -29,7 +36,7 @@ export default function Dashboard() {
       <div className="mb-8">
         <span className="inline-block text-xs uppercase tracking-wider text-primary/60 border border-primary/20 rounded-full px-3 py-1 mb-3">Pre-Launch</span>
         <h1 className="text-3xl font-serif text-foreground mb-2">Welcome Back</h1>
-        <p className="text-muted-foreground">The foundation is set. Time to build.</p>
+        <p className="text-muted-foreground">EP001 is in production. The foundation is set.</p>
       </div>
 
       {/* Stats */}
@@ -67,7 +74,7 @@ export default function Dashboard() {
             {activityFeed.map((item, i) => (
               <div key={i} className="flex items-center justify-between py-3 border-b border-primary/5 last:border-0">
                 <span className="text-sm text-foreground">{item.event}</span>
-                <span className="text-xs text-muted-foreground">{item.date}</span>
+                <span className="text-xs text-muted-foreground whitespace-nowrap ml-4">{item.date}</span>
               </div>
             ))}
           </div>
